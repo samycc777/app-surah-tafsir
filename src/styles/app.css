@@ -373,7 +373,7 @@ body.mushaf-shell:not(.chrome) .r-head { transform: translateY(-12px); opacity: 
   touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
 .m-track { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; will-change: transform; }
-.m-page { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--page); }
+.m-page { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--page); }
 /* the neighbour pages wait beside the page (RTL book: next on the left) */
 .m-page.ghost { position: absolute; inset: 0; pointer-events: none; }
 .m-page.ghost.prev { transform: translateX(100%); }
@@ -389,7 +389,7 @@ body.mushaf-shell:not(.chrome) .m-head { padding-top: calc(4px + var(--cut-top, 
 .m-head .m-page-no { font-weight: 700; }
 .m-head .m-juz { justify-self: end; white-space: nowrap; }
 .m-lines {
-  flex: 1; min-height: 0; overflow: hidden; margin: 0 auto; padding: 0 2px 4px; box-sizing: border-box;
+  flex: 1; min-height: 0; overflow: visible; margin: 0 auto; padding: 0 2px 4px; box-sizing: border-box;
   display: grid; grid-template-rows: repeat(var(--rows, 15), 1fr); align-items: center;
   font-family: var(--mushaf); font-size: 22px; line-height: 1.75; color: var(--page-ink);
 }
@@ -400,6 +400,10 @@ body.mushaf-shell:not(.chrome) .m-head { padding-top: calc(4px + var(--cut-top, 
 .m-lines.measure .m-line { width: max-content; justify-content: flex-start; }
 .m-line.blank { min-height: 1em; }
 .m-line .w, .m-line .m-pause { white-space: nowrap; }
+/* KFGQPC QCF V2 p146.woff2 metric bug: uniFC41 (6:138 word 0) has adv=3181
+   while xMax=4057 (upm=2500), so its leading waw overhangs 0.35em to the right. */
+.m-lines.qcf .w[data-v='6:138'][data-i='0'],
+.taf .wd[data-p='146'][data-i='0'] { padding-inline-start: .36em; }
 .w { border-radius: .15em; cursor: pointer; transition: background .15s; }
 .w:hover, .w.on { background: var(--result-mark); }
 /* Amiri fallback: drawn number badge. With the page font the marker is a glyph. */

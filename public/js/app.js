@@ -416,7 +416,7 @@
       bodyEl.innerHTML = x ? wordHtml(x) : '<p>تعذّر التحميل</p>';
       if (!harakat) strip(bodyEl);
       // the Qur'an's word keeps its marks: drawn as on the page (its glyph in the page font) when that font is loaded
-      bodyEl.insertAdjacentHTML('afterbegin', g ? `<p class="wd" style="font-family:qcf${p}">${esc(g)}</p>` : `<p class="wd">${esc(t)}</p>`);
+      bodyEl.insertAdjacentHTML('afterbegin', g ? `<p class="wd" style="font-family:qcf${p}" data-p="${p}" data-i="${i}">${esc(g)}</p>` : `<p class="wd">${esc(t)}</p>`);
       sub.textContent = `${WKINDS[mode]} · ${label(v, v)}`;
       highlight(v);
       bmBtn.setAttribute('aria-pressed', String(isSaved(n, v)));
